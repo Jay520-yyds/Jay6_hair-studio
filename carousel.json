@@ -1,0 +1,46 @@
+{
+  "slides": [
+    {
+      "image": "/slide1.jpg",
+      "title_cn": "红转奶茶粉渐变",
+      "title_en": "Red-to-Milk-Tea-Pink Transformation",
+      "sub_cn": "层层褪色，藏色惊喜",
+      "sub_en": "Gradual color-lift reveals a surprise underneath"
+    },
+    {
+      "image": "/slide2.jpg",
+      "title_cn": "暹罗猫底色藏了这么久 只为等这抹深海藏蓝",
+      "title_en": "The Siamese base waited this long, just for this deep ocean navy",
+      "sub_cn": "",
+      "sub_en": ""
+    },
+    {
+      "image": "/slide3.jpg",
+      "title_cn": "质感焦糖栗子棕",
+      "title_en": "Textured Caramel Chestnut Brown",
+      "sub_cn": "不漂发也能上色，技术说了算",
+      "sub_en": "No bleach needed — technique makes it possible"
+    },
+    {
+      "image": "/slide4.jpg",
+      "title_cn": "透感亚麻茶棕",
+      "title_en": "Sheer Linen Tea Brown",
+      "sub_cn": "哑光质感，低调而不失亮点",
+      "sub_en": "Matte finish, understated yet full of dimension"
+    },
+    {
+      "image": "/slide5.jpg",
+      "title_cn": "全头漂染浅金",
+      "title_en": "Full Head Bleach to Light Blonde",
+      "sub_cn": "层层提亮，才有这抹通透浅金",
+      "sub_en": "Layer by layer lift, for a clean transparent blonde"
+    },
+    {
+      "image": "/slide6.jpg",
+      "title_cn": "个性染发定制",
+      "title_en": "Custom Personality-Driven Color",
+      "sub_cn": "打破刻板印象的用色",
+      "sub_en": "Color choice that breaks the stereotype"
+    }
+  ]
+}

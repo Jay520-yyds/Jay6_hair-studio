@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay | Hairdresser</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --charcoal: #0D0D0E;
+    --charcoal-2: #FFFFFF;
+    --brass: #B71CFF;
+    --brass-dim: #8C00FF;
+    --off-white: #1A1A1A;
+    --line: rgba(0,0,0,0.1);
+    --whatsapp: #25D366;
+  }
+
+  body {
+    background: var(--charcoal);
+    background-image: radial-gradient(circle at 50% 0%, rgba(201,162,93,0.08), transparent 55%);
+    color: var(--off-white);
+    font-family: 'Archivo', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 44px 20px 60px;
+  }
+
+  .card { width: 100%; max-width: 400px; text-align: center; }
+
+  .avatar {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    border: 2.5px solid #7E14FF;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 28px 8px rgba(183,28,255,0.75);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .name {
+    font-family: 'Archivo', sans-serif;
+    font-size: 39px;
+    font-weight: 600;
+    color: #EDE9E2;
+    letter-spacing: normal;
+    font-style: normal;
+  }
+
+  .role {
+    margin-top: 4px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9000FF;
+    font-weight: 700;
+  }
+
+  .location {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(237,233,226,0.5);
+  }
+
+  /* Primary button */
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%;
+    padding: 15px;
+    margin-top: 26px;
+    background: #8C00FF;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .btn-address {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: var(--charcoal-2);
+    border: 1px solid var(--line);
+    color: var(--off-white);
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .action-btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 13px;
+    background: #A85EE0;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14.5px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .btn-row { display: flex; gap: 10px; margin-top: 10px; }
+
+  .btn-secondary {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 13px;
+    background: var(--charcoal-2);
+    border: 1px solid var(--line);
+    color: var(--off-white);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  /* Social row */
+  .section-title {
+    margin-top: 34px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: none;
+    color: rgba(237,233,226,0.5);
+  }
+
+  .social-row {
+    display: flex; justify-content: center; gap: 16px;
+    margin-top: 16px;
+  }
+
+  .social-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .social-icon svg { width: 100%; height: 100%; }
+
+  /* QR */
+  .qr-box {
+    margin-top: 28px;
+    background: var(--charcoal-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .qr-box img { width: 160px; height: 160px; border-radius: 6px; background: #fff; padding: 8px; }
+
+  .qr-wrap { position: relative; display: inline-block; }
+
+  .qr-avatar {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .qr-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; background: none; padding: 0; }
+
+  .phone-text {
+    margin-top: 22px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: rgba(237,233,226,0.7);
+    user-select: text;
+  }
+
+  .phone-menu-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9;
+  }
+  .phone-menu-backdrop.open { display: block; }
+
+  .phone-menu {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--charcoal-2);
+    border: 2.5px solid #B71CFF;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 200px;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  .phone-menu.open { display: block; }
+
+  .phone-menu-item {
+    display: block;
+    padding: 16px;
+    font-size: 14px;
+    color: var(--off-white);
+    text-decoration: none;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .phone-menu-item:last-child { border-bottom: none; }
+
+  .copy-toast {
+    display: none;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--brass);
+  }
+  .copy-toast.show { display: block; }
+
+  .footer {
+    margin-top: 34px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: rgba(237,233,226,0.5);
+  }
+
+  /* Portfolio carousel (lbt) */
+  .lbt { position: relative; margin-top: 14px; }
+  .lbt-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:16px; border:1px solid rgba(255,255,255,0.12); -webkit-overflow-scrolling:touch; }
+  .lbt-track::-webkit-scrollbar { display:none; }
+  .lbt-slide { flex:0 0 100%; scroll-snap-align:center; aspect-ratio:3/4; }
+  .lbt-slide img { width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block; }
+  .lbt-arrow { position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; border:none; background:rgba(0,0,0,0.45); color:#fff; font-size:18px; line-height:34px; cursor:pointer; padding:0; }
+  .lbt-arrow.prev { left:8px; } .lbt-arrow.next { right:8px; }
+  .lbt-dots { display:flex; justify-content:center; gap:7px; margin-top:12px; }
+  .lbt-dot { width:7px; height:7px; border-radius:50%; background:rgba(237,233,226,0.25); transition:all .25s; }
+  .lbt-dot.on { background:#9000FF; width:20px; border-radius:4px; }
+  .lbt-caption { margin-top:12px; min-height:112px; }
+  .lbt-cn { font-size:15px; font-weight:700; color:#EDE9E2; margin-top:6px; }
+  .lbt-en { font-size:12.5px; font-weight:500; color:rgba(237,233,226,0.5); margin-top:2px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="avatar"><img src="jay-avatar.jpg" alt="Jay"></div>
+  <div class="name">JAY</div>
+  <div class="role">Hair &nbsp;Dresser</div>
+  <div class="location">JB Taman Pelangi | Hair Design | Any Requirements</div>
+
+  <a href="https://wa.me/60143650520" class="btn-primary">
+    <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0; transform:scale(1.75);">
+      <path d="M4 20l1.3-4.2A8 8 0 1 1 8.6 19L4 20z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 8.7c0-.4.3-.7.6-.7h.8c.3 0 .5.2.6.5l.4 1.2c.1.2 0 .5-.2.7l-.6.5c.4.9 1.1 1.6 2 2l.5-.6c.2-.2.4-.2.7-.2l1.2.4c.3.1.5.3.5.6v.8c0 .3-.3.6-.7.6h-.3c-3.1 0-5.6-2.5-5.6-5.6v-.2z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    WhatsApp & Appointment
+  </a>
+
+  <div class="action-row">
+    <div onclick="togglePhoneMenu(event)" class="action-btn" aria-label="拨打电话 Phone Call">
+      <span style="transform:scale(1.24); display:inline-block;">📞</span> <span style="font-size:15px; font-weight:700;">电话 Phone</span>
+    </div>
+    <a href="https://maps.app.goo.gl/7quhroa8p2e5iPGq6" class="action-btn"><span style="transform:scale(1.31); display:inline-block;">💈</span> <span style="font-size:15px; font-weight:700;">地址 Location</span></a>
+  </div>
+  <div id="phoneMenuBackdrop" class="phone-menu-backdrop" onclick="closePhoneMenu()"></div>
+  <div id="phoneMenu" class="phone-menu">
+    <a href="tel:+60143650520" class="phone-menu-item">📞 呼叫 Call</a>
+    <div class="phone-menu-item" onclick="copyPhone(event)">📋 复制号码 Copy</div>
+  </div>
+
+  <div class="section-title">Social Media</div>
+  <div class="social-row">
+    <a href="https://xhslink.cn/m/1Q7mofPqB74" class="social-icon" aria-label="小红书 Xiaohongshu">
+      <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FF2442"/><text x="12" y="16.5" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">RED</text></svg>
+    </a>
+    <a href="https://www.facebook.com/share/1JZTU1n5FZ/" class="social-icon" aria-label="Facebook 脸书">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <rect width="24" height="24" rx="6" fill="#1877F2"/>
+        <path d="M13.5 20v-6.8h2.3l.3-2.7h-2.6V8.8c0-.8.2-1.3 1.3-1.3h1.4V5.1C15.9 5 15 5 14 5c-2.1 0-3.5 1.3-3.5 3.6v2h-2.3v2.7h2.3V20h2.9z" fill="#fff"/>
+      </svg>
+    </a>
+    <a href="https://instagram.com/Jay6_0520" class="social-icon" aria-label="Instagram 照片分享">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <defs>
+          <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFDD55"/>
+            <stop offset="35%" stop-color="#FF543E"/>
+            <stop offset="70%" stop-color="#C837AB"/>
+            <stop offset="100%" stop-color="#5B51D8"/>
+          </linearGradient>
+        </defs>
+        <rect width="24" height="24" rx="6" fill="url(#igGrad)"/>
+        <rect x="6" y="6" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.4"/>
+        <circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.4"/>
+        <circle cx="16.1" cy="7.9" r="0.9" fill="#fff"/>
+      </svg>
+    </a>
+    <a href="https://www.tiktok.com/@Jay6_0520" class="social-icon" aria-label="TikTok 短视频">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <rect width="24" height="24" rx="6" fill="#010101"/>
+        <path d="M13.5 5.5c.4 1.4 1.3 2.3 2.9 2.5v2.1c-1 .05-1.9-.25-2.9-.85v4.5c0 2.3-1.9 3.9-4 3.7-1.8-.15-3.2-1.7-3.2-3.5 0-2 1.7-3.6 3.8-3.5v2.1c-.9-.1-1.7.5-1.7 1.4 0 .8.6 1.4 1.4 1.4 1 0 1.7-.7 1.7-1.9V5.5h2z" fill="#fff"/>
+        <path d="M13.5 5.5c.4 1.4 1.3 2.3 2.9 2.5v2.1c-1 .05-1.9-.25-2.9-.85" fill="none" stroke="#25F4EE" stroke-width="0.3"/>
+      </svg>
+    </a>
+    <a href="https://youtube.com/@jay6hairstudio" class="social-icon" aria-label="YouTube 频道">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <rect width="24" height="24" rx="6" fill="#FF0000"/>
+        <path d="M9.5 8.5l6 3.5-6 3.5z" fill="#fff"/>
+      </svg>
+    </a>
+  </div>
+
+    <div class="section-title">Portfolio 作品</div>
+  <div class="lbt">
+    <div class="lbt-track" id="lbtTrack"></div>
+    <button class="lbt-arrow prev" id="lbtPrev" aria-label="上一张 Previous">‹</button>
+    <button class="lbt-arrow next" id="lbtNext" aria-label="下一张 Next">›</button>
+  </div>
+  <div class="lbt-dots"></div>
+  <div class="lbt-caption" id="lbtCap"></div>
+
+  <div id="copyToast" class="copy-toast">已复制 Copied ✓</div>
+
+  <div class="footer">JAY HAIRSTYLIST · JOHOR BAHRU</div>
+
+</div>
+
+<script>
+  function togglePhoneMenu(e) {
+    e.stopPropagation();
+    document.getElementById('phoneMenu').classList.toggle('open');
+    document.getElementById('phoneMenuBackdrop').classList.toggle('open');
+  }
+  function closePhoneMenu() {
+    document.getElementById('phoneMenu').classList.remove('open');
+    document.getElementById('phoneMenuBackdrop').classList.remove('open');
+  }
+  function copyPhone(e) {
+    e.stopPropagation();
+    navigator.clipboard.writeText('+60143650520').then(function() {
+      var toast = document.getElementById('copyToast');
+      toast.classList.add('show');
+      setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+    });
+    closePhoneMenu();
+  }
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById('lbtTrack'),capEl=document.getElementById('lbtCap'),dotBox=document.querySelector('.lbt-dots');
+  var n=0,cur=0,dots=[],caps=[];
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+  function show(i){cur=i;for(var k=0;k<n;k++)dots[k].classList.toggle('on',k===i);capEl.textContent='';
+    caps[i].forEach(function(p){capEl.appendChild(el('div','lbt-cn',p[0]));capEl.appendChild(el('div','lbt-en',p[1]));});}
+  function go(i){var w=(i<0||i>=n);i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:w?'auto':'smooth'});}
+  function init(list){
+    n=list.length; if(!n){document.querySelector('.lbt').style.display='none';return;}
+    list.forEach(function(s,i){
+      var d=el('div','lbt-slide'),im=document.createElement('img');im.src=s.image;im.alt='Jay hair work '+(i+1);if(i)im.loading='lazy';d.appendChild(im);t.appendChild(d);
+      var dot=el('span','lbt-dot');dotBox.appendChild(dot);dots.push(dot);
+      var c=[[s.title_cn||'',s.title_en||'']];if(s.sub_cn||s.sub_en)c.push([s.sub_cn||'',s.sub_en||'']);caps.push(c);
+    });
+    t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==cur)show(i);});
+    document.getElementById('lbtPrev').onclick=function(){go(cur-1);};
+    document.getElementById('lbtNext').onclick=function(){go(cur+1);};
+    show(0);
+    var last=Date.now(),paused=false,box=t.parentNode;
+    ['touchstart','touchend','mousedown','click','wheel'].forEach(function(e){box.addEventListener(e,function(){last=Date.now();},{passive:true});});
+    box.addEventListener('mouseenter',function(){paused=true;});
+    box.addEventListener('mouseleave',function(){paused=false;last=Date.now();});
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      setInterval(function(){if(!paused&&!document.hidden&&Date.now()-last>3500){go(cur+1);last=Date.now();}},500);
+    }
+  }
+  fetch('carousel.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){init(d.slides||[]);}).catch(function(){document.querySelector('.lbt').style.display='none';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+backend:
+  name: github
+  repo: Jay520-yyds/Jay6_hair-studio
+  branch: main
+  base_url: https://api.netlify.com
+media_folder: images
+public_folder: /images
+collections:
+  - name: carousel
+    label: Carousel 轮播图
+    files:
+      - name: slides
+        label: Carousel 轮播图
+        file: carousel.json
+        fields:
+          - label: Slides 轮播图列表
+            name: slides
+            widget: list
+            summary: "{{fields.title_cn}}"
+            fields:
+              - { label: Photo 照片, name: image, widget: image }
+              - { label: Title CN 标题（中文）, name: title_cn, widget: string }
+              - { label: Title EN 标题（英文）, name: title_en, widget: string }
+              - { label: Line 2 CN 第二句（中文，可不填）, name: sub_cn, widget: string, required: false }
+              - { label: Line 2 EN 第二句（英文，可不填）, name: sub_en, widget: string, required: false }
